@@ -109,6 +109,15 @@ multica auth status
 
 Expected output should show the authenticated user and server URL.
 
+**Self-hosted / local instance:** If connecting to a self-hosted Multica server, configure the CLI before logging in:
+
+```bash
+multica config set app_url http://localhost:3000
+multica config set server_url ws://localhost:8080/ws
+```
+
+Replace the URLs with the actual frontend and backend addresses of the self-hosted instance.
+
 **If login fails:**
 - If no browser is available (headless environment), the user can generate a Personal Access Token at `https://app.multica.ai/settings` and run: `multica login --token`
 - If the server URL needs to be customized: `multica config set server_url <url>` before logging in.

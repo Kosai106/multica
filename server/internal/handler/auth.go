@@ -248,6 +248,12 @@ func (h *Handler) SendCode(w http.ResponseWriter, r *http.Request) {
 	// Best-effort cleanup of expired codes
 	_ = h.Queries.DeleteExpiredVerificationCodes(r.Context())
 
+	// When no email provider is configured, return the code so the frontend can auto-verify.
+	if !h.EmailService.IsConfigured() {
+		writeJSON(w, http.StatusOK, map[string]interface{}{"message": "Verification code sent", "code": code})
+		return
+	}
+
 	writeJSON(w, http.StatusOK, map[string]string{"message": "Verification code sent"})
 }
 

@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
-import { config } from "dotenv";
 import { resolve } from "path";
 
-// Load root .env so REMOTE_API_URL is available to next.config.ts
-config({ path: resolve(__dirname, "../../.env") });
+// Load root .env so REMOTE_API_URL is available to next.config.ts (skip in Docker where env is injected)
+try {
+  const { config } = require("dotenv");
+  config({ path: resolve(__dirname, "../../.env") });
+} catch {
+  // dotenv not available (e.g. Docker build) — env vars are injected directly
+}
 
 const remoteApiUrl = process.env.REMOTE_API_URL || "http://localhost:8080";
 

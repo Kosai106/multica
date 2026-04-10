@@ -30,6 +30,11 @@ func NewEmailService() *EmailService {
 	}
 }
 
+// IsConfigured returns true if an email provider (Resend) is set up.
+func (s *EmailService) IsConfigured() bool {
+	return s.client != nil
+}
+
 func (s *EmailService) SendVerificationCode(to, code string) error {
 	if s.client == nil {
 		fmt.Printf("[DEV] Verification code for %s: %s\n", to, code)
@@ -50,5 +55,8 @@ func (s *EmailService) SendVerificationCode(to, code string) error {
 	}
 
 	_, err := s.client.Emails.Send(params)
+	if err != nil {
+		fmt.Printf("[email] failed to send verification code to %s: %v\n", to, err)
+	}
 	return err
 }

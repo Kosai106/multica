@@ -14,7 +14,7 @@ export interface AuthState {
   isLoading: boolean;
 
   initialize: () => Promise<void>;
-  sendCode: (email: string) => Promise<void>;
+  sendCode: (email: string) => Promise<{ code?: string }>;
   verifyCode: (email: string, code: string) => Promise<User>;
   loginWithGoogle: (code: string, redirectUri: string) => Promise<User>;
   logout: () => void;
@@ -49,7 +49,7 @@ export function createAuthStore(options: AuthStoreOptions) {
     },
 
     sendCode: async (email: string) => {
-      await api.sendCode(email);
+      return api.sendCode(email);
     },
 
     verifyCode: async (email: string, code: string) => {

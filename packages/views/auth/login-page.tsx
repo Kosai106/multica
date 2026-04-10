@@ -131,7 +131,13 @@ export function LoginPage({
       setLoading(true);
       setError("");
       try {
-        await useAuthStore.getState().sendCode(email);
+        const result = await useAuthStore.getState().sendCode(email);
+        // When no email provider is configured, the backend returns the code
+        // directly so we can auto-verify without requiring the user to check logs.
+        if (result?.code) {
+          handleVerify(result.code);
+          return;
+        }
         setStep("code");
         setCode("");
         setCooldown(10);
